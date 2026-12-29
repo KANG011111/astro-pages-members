@@ -1,0 +1,9 @@
+---
+import Layout from '../../Layout.astro';
+import {posts} from '../../posts.js';
+export function getStaticPaths(){
+  return posts.map(post=>({params:{slug:post.frontmatter.slug},props:{post}}));
+}
+const {frontmatter,Content}=Astro.props.post;
+---
+<Layout title={frontmatter.title}><h1>{frontmatter.title}</h1><Content/></Layout>

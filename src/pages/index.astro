@@ -1,0 +1,9 @@
+---
+import Layout from '../Layout.astro';
+import {posts} from '../posts.js';
+---
+<Layout title="會員文章">
+<h1>今天，想學點什麼？</h1>
+<p>手機拍攝、剪輯跟上架，挑一篇，跟著做一次。</p>
+{posts.map(({frontmatter:p})=><article><small>會員文章</small><h2><a href={'/posts/'+p.slug+'/'}>{p.title}</a></h2></article>)}
+</Layout>
